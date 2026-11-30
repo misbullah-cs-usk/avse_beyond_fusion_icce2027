@@ -3,7 +3,7 @@
 [![Checkpoints: 6 verified](assets/checkpoints.svg)](pretrained/README.md)
 [![Local smoke tests: passed](assets/smoke.svg)](docs/VALIDATION.md)
 
-Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) models for *When Does Visual Fusion Help? A Systematic Study of Temporal Modeling and Objective Balancing in Audio-Visual Speech Enhancement*, accepted at ICCE 2027. See [Citation](#citation). The models predict a magnitude mask and reconstruct speech with the noisy STFT phase. This package supports offline inference, evaluation of authorized local data, and the original training recipes. It does not ship recordings, face video, private dataset lists, caches, third-party teacher weights, or optimizer states.
+Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) models for *Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement*, accepted at ICCE 2027. See [Citation](#citation). The models predict a magnitude mask and reconstruct speech with the noisy STFT phase. This package supports offline inference, evaluation of authorized local data, and the original training recipes. It does not ship recordings, face video, private dataset lists, caches, third-party teacher weights, or optimizer states.
 
 ## Pretrained models
 
@@ -70,8 +70,8 @@ If you use this repository or any of its pretrained models in your research, ple
 
 ```bibtex
 @inproceedings{misbullah2027visualfusion,
-  author    = {Misbullah, Alim and Chen, Kuan-Yu and Wang, Hsin-Min and Tsao, Yu},
-  title     = {{When Does Visual Fusion Help? A Systematic Study of Temporal Modeling and Objective Balancing in Audio-Visual Speech Enhancement}},
+  author    = {Misbullah, Alim and Tsao, Yu and Wang, Hsin-Min and Chen, Kuan-Yu},
+  title     = {{Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement}},
   booktitle = {2027 IEEE International Conference on Consumer Electronics (ICCE)},
   year      = {2027}
 }
