@@ -1,0 +1,41 @@
+# Runtime environments and scratch
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.env
+.env.*
+*.pem
+
+# Datasets, caches, outputs (distribute no recordings or private manifests)
+/metadata/
+/data/
+/egs/*/data/
+/egs/*/data_paper/
+lip_cache/
+critic_labels/
+exp/
+exp_*/
+eval_runs/
+outputs/
+*.wav
+*.flac
+*.mp4
+*.npy
+*.npz
+*.csv
+
+# Keep model binaries out of ordinary Git; upload approved release assets separately.
+*.safetensors
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.onnx
+*.h5
+/pretrained/*/
+
+# Optional upstream code retained locally pending redistribution review.
+/src/third_party/avhubert/

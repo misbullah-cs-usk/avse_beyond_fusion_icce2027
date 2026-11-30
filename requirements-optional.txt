@@ -1,0 +1,9 @@
+# Install only when the experiment needs these features.
+# Lip detection/precomputation from raw video:
+mediapipe==0.10.21
+# DNSMOS evaluation with the externally obtained ONNX model:
+onnxruntime==1.23.2
+# Diagnostic plots in optional tools:
+matplotlib==3.10.9
+# The tested Mamba CUDA extension is mamba-ssm==2.3.2.post1; install separately
+# against your exact Torch and CUDA build (see README).

@@ -1,0 +1,114 @@
+class Config:
+    # Data
+    sample_rate = 16000
+    audio_duration = 3.0  # seconds
+    random_crop = True
+    train_fraction = 0.2
+    dev_fraction = 0.5
+    subset_seed = 42
+    global_seed = 42
+    n_fft = 512
+    hop_length = 160
+    win_length = 512
+
+    # Video
+    video_fps = 25
+    num_frames = 75  # 3 seconds * 25 fps
+    lip_crop_size = (88, 88)
+    lip_cache_dir = 'egs/avse3/lip_cache/train'
+    dev_lip_cache_dir = 'egs/avse3/lip_cache/dev'
+    test_lip_cache_dir = 'egs/avse3/lip_cache/test'
+
+    # Model
+    model_type = 'stft_crn'  # stft_crn, stft_mamba, avse_baseline, fullsubnet, stft_unet, waveform_tcn, or waveform_dprnn
+    fusion_type = 'film'  # legacy modes plus true_concat, static_gated, adaptive_gated
+    visual_encoder_type = 'separable'  # separable or pretrained_resnet
+    visual_embed_dim = 64
+    audio_enc_channels = 32
+    fullsubnet_num_neighbors = 15
+    fullsubnet_full_hidden = 512
+    fullsubnet_sub_hidden = 384
+    fullsubnet_full_layers = 2
+    fullsubnet_sub_layers = 2
+    avse_baseline_stft_size = 512
+    avse_baseline_window_size = 400
+    avse_baseline_window_shift = 160
+    dprnn_encoder_channels = 256
+    dprnn_bottleneck_channels = 128
+    dprnn_hidden_channels = 128
+    dprnn_num_blocks = 6
+    dprnn_chunk_size = 100
+    mamba_layers = 4
+    mamba_state_dim = 16
+    mamba_conv_kernel = 4
+    mamba_expand = 2
+    mamba_dropout = 0.0
+    modality_dropout = 0.2
+    visual_dropout = None
+    use_adaptive_modality_gate = False
+    use_modality_aux_losses = False
+    use_modality_uw_so = False
+    modality_uw_so_temperature = 2.0
+    audio_aux_loss_weight = 0.2
+    visual_aux_loss_weight = 0.1
+    pretrained_visual_path = None
+    freeze_pretrained_visual = False
+    use_qformer = False
+    qformer_type = 'none'  # none, fixed, or dynamic
+    qformer_hidden_dim = 64
+    qformer_fixed_token_count = 4
+    qformer_max_tokens = 12
+    qformer_budgets = [1, 2, 4, 8, 12]
+    qformer_controller_type = 'trainable'  # trainable or dummy
+    qformer_differentiable = False
+    qformer_gumbel_temperature = 1.0
+
+    # Training
+    batch_size = 16
+    learning_rate = 1e-4
+    epochs = 100
+    num_workers = 4
+    dev_csv_path = 'metadata/avse3/dev_list_mono_avse3.csv'
+    patience = 12
+    min_delta = 1e-4
+    runs_dir = 'egs/avse3/exp'
+    checkpoint_dir = None
+    best_checkpoint = None
+    device = 'cuda'
+    use_lr_scheduler = True
+    lr_scheduler_type = 'reduce_on_plateau'  # none or reduce_on_plateau
+    lr_scheduler_monitor = 'dev_loss'  # dev_loss or train_loss
+    lr_scheduler_factor = 0.5
+    lr_scheduler_patience = 3
+    lr_scheduler_threshold = 1e-4
+    lr_scheduler_threshold_mode = 'abs'
+    lr_scheduler_cooldown = 1
+    min_learning_rate = 1e-6
+    loss_mode = 'sisdr_mrstft'  # sisdr_mrstft or mse
+    sisdr_loss_weight = 0.1
+    stft_loss_weight = 1.0
+    use_uw_so_loss = False
+    uw_so_temperature = 2.0
+    uw_so_sisdr_offset = 25.0
+
+    # Optional perceptual loss. Requires a local torchaudio WavLM bundle/checkpoint.
+    use_wavlm_loss = False
+    wavlm_loss_weight = 0.05
+    wavlm_model_size = 'large'  # base or large
+    wavlm_checkpoint_path = '../pretrained_wavlm/WavLM-Large.pt'
+    wavlm_num_layers = 3
+    use_avhubert_loss = False
+    avhubert_loss_weight = 0.01
+    avhubert_checkpoint_path = 'pretrained/avhubert/base_vox_iter5.pt'
+    avhubert_repo_dir = 'src/third_party'
+    avhubert_loss_mode = 'audio'  # audio or video_gated
+    avhubert_distance = 'cosine'  # l1, l2, or cosine
+    use_critic_reward_loss = False
+    critic_reward_weight = 0.0
+    critic_checkpoint_path = None
+    critic_type = 'auto'  # auto, legacy, or multimodal
+    use_token_cost_loss = False
+    token_cost_weight = 0.0
+    use_ranking_loss = False
+    ranking_weight = 0.0
+    ranking_margin = 0.1

@@ -1,0 +1,11 @@
+# Install a mutually compatible torch/torchaudio pair first (see README).
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.3.3
+opencv-contrib-python==4.11.0.86
+safetensors==0.8.0
+pesq==0.0.4
+pystoi==0.4.1
+tqdm==4.70.0
+# Core trainer (not used by checkpoint-only inference).
+auraloss==0.4.0

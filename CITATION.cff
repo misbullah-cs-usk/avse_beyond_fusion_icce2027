@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use this software or the supplied models, cite the accompanying manuscript.
+title: Beyond Fusion AVSE Reproducibility Toolkit
+type: software
+authors:
+  - family-names: Misbullah
+    given-names: Alim
+  - family-names: Tsao
+    given-names: Yu
+  - family-names: Wang
+    given-names: Hsin-Min
+  - family-names: Chen
+    given-names: Kuan-Yu
+preferred-citation:
+  type: conference-paper
+  title: "Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement"
+  collection-title: 2027 IEEE International Conference on Consumer Electronics (ICCE)
+  year: 2027
+  authors:
+    - family-names: Misbullah
+      given-names: Alim
+    - family-names: Tsao
+      given-names: Yu
+    - family-names: Wang
+      given-names: Hsin-Min
+    - family-names: Chen
+      given-names: Kuan-Yu
