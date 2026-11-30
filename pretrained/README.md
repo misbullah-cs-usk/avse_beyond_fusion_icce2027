@@ -8,9 +8,11 @@ Research inference and replication on consented, locally authorized audio/visual
 
 ## Installing and checking assets
 
-- In the prepared local folder, all six `*.safetensors` files sit beside this README.
-- For a future source-only clone, obtain the six named files from the maintainer’s approved release when one exists. Place them here or pass `--weights-dir`. There is no published download URL in this staging tree.
+Download the checkpoint you need from the [v0.1.0 GitHub Release](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/tag/v0.1.0) and place it in `pretrained/`, or pass `--weights-dir` to point to another directory. The binaries are release assets, not part of the Git checkout.
+
+- AVSE3: [CRN L2](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/download/v0.1.0/avse3-crn-l2.safetensors), [CRN L4](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/download/v0.1.0/avse3-crn-l4.safetensors), [Mamba L4](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/download/v0.1.0/avse3-mamba-l4.safetensors)
+- TMSV: [CRN L2](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/download/v0.1.0/tmsv-crn-l2.safetensors), [CRN L4](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/download/v0.1.0/tmsv-crn-l4.safetensors), [Mamba L4](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/download/v0.1.0/tmsv-mamba-l4.safetensors)
 - `python scripts/verify_release.py --weights` from the root verifies sizes and SHA-256 hashes. To verify one downloaded weight, look up its corresponding line in [SHA256SUMS](SHA256SUMS) and compare it with `sha256sum <file>`.
 - For archival maintainers only, `python scripts/export_models.py --archive /path/to/archival/toolkit` generates the assets in a fresh tree. It uses `torch.load(..., weights_only=True)` on trusted local training checkpoints and will not overwrite existing weights or the index.
 
-These model files are staged locally, not granted a redistribution license. The maintainer must resolve project/training-data/visual-initializer terms before distributing them. See [release gates](../docs/RELEASE.md).
+The repository’s [MIT license](../LICENSE) applies to the project source. No separate license for the model weights is specified here. See [third-party notices](../THIRD_PARTY_NOTICES.md).

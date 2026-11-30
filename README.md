@@ -5,7 +5,9 @@
 
 Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) models for the ICCE manuscript *Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement*. The models predict a magnitude mask and reconstruct speech with the noisy STFT phase. This package supports offline inference, evaluation of authorized local data, and the original training recipes. It does not ship recordings, face video, private dataset lists, caches, third-party teacher weights, or optimizer states.
 
-## Included pretrained models
+## Pretrained models
+
+[Download the six model checkpoints from the **v0.1.0 GitHub Release**](https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/releases/tag/v0.1.0).
 
 The six files are model-only **Safetensors** exports. Export checked that each tensor was identical to its archival `best.pt` model state. All use adaptive residual gating, a pretrained-ResNet visual encoder, and the archived training seed 42; `best.pt` was selected within its run by development loss. The four **L4** entries are the exact Table III models. The **L2** CRN alternatives are included because AVSE3 CRN L2 leads the archived CRN Stage-2 PESQ/STOI/SI-SDR comparison, and TMSV CRN L2 has higher PESQ/STOI than CRN L4 in that comparison; CRN L4 has higher TMSV SI-SDR. These observations do not establish a universally best model.
 
@@ -35,7 +37,7 @@ python run_model.py list
 
 PESQ may require a C compiler and Python development headers. The CPU inference path was exercised with the locally installed PyTorch build on CPU; a fresh install from the CPU index was not independently tested. Mamba requires **NVIDIA CUDA** plus a compatible `mamba-ssm` extension. See [tested software versions and installation notes](docs/REPRODUCIBILITY.md#environment). Install optional dependencies only for the corresponding tools.
 
-The prepared local tree already contains the weights under `pretrained/`. In a source-only clone, install maintainer-approved release assets separately; do not expect the Git checkout to contain the binaries. **No weight downloader runs automatically.** To validate all six assets (about 644 MiB total):
+Download the `.safetensors` file for the model you want into `pretrained/`. The example below uses `avse3-crn-l2.safetensors`. Git does not check out the weight files, and inference does not download them automatically. To validate all six assets (about 644 MiB total):
 
 ```bash
 python scripts/verify_release.py --weights
@@ -58,8 +60,8 @@ Replace the WAV and lip cache with authorized, aligned inputs. The CLI expects m
 - [`run_model.py`](run_model.py): strict offline inference/evaluation for the supplied Safetensors.
 - [`src/`](src/), [`train.py`](train.py), [`evaluate.py`](evaluate.py): imported toolkit implementations and legacy `.pt` entry points.
 - [`egs/`](egs/), [`tools/`](tools/): AVSE3/TMSV experiment drivers, diagnostics, data and crop tools. Optional research branches need their separately authorized assets/dependencies.
-- [`pretrained/`](pretrained/): model index, per-model inference/training metadata and local checkpoint assets.
+- [`pretrained/`](pretrained/): model index, per-model inference/training metadata, download links, and checksums.
 - [`docs/VALIDATION.md`](docs/VALIDATION.md): what was actually tested; [`docs/RELEASE.md`](docs/RELEASE.md): publishing checklist.
 - [`CITATION.cff`](CITATION.cff): manuscript citation metadata without a guessed DOI.
 
-**Publication gate:** No license is assumed for the project code or weights. Before publishing, confirm the authors’/institutions’ code and model redistribution terms and the visual initialization assets’ terms. See [third-party notices](THIRD_PARTY_NOTICES.md). Repository configuration intentionally keeps locally staged weights and optional AV-HuBERT code out of ordinary Git. The badges report local checks, not a remote CI run or an open-source license.
+The project source is [MIT-licensed](LICENSE). This does not specify a license for the model weights or third-party assets; see [third-party notices](THIRD_PARTY_NOTICES.md). The badges report local checks, not a remote CI run.

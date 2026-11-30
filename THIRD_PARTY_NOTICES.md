@@ -6,4 +6,4 @@
 - **Mamba, DNSMOS, MediaPipe, PyTorch, PESQ/STOI and other dependencies:** Obtain from their upstream projects under their respective terms. The repository does not bundle their binaries or pretrained files. The optional official AVSE3 baseline and Qwen critic assets are also not bundled.
 - **Datasets and experimental artifacts:** No speech recordings, videos, lip crops, split or critic-label manifests, archive logs, or third-party models are part of the Git candidate. Models themselves are separate artifacts, not permission to use or republish training media.
 
-No project-level code or model license was supplied in the archive; no MIT, Apache, or other license is presumed. Obtain approval for the applicable code and model terms before pushing or creating release assets. This inventory is not legal clearance.
+The project source is covered by the repository’s [MIT license](LICENSE). That license does not specify terms for the model weights or replace upstream licenses. This inventory is not legal clearance.
