@@ -3,7 +3,7 @@
 [![Checkpoints: 6 verified](assets/checkpoints.svg)](pretrained/README.md)
 [![Local smoke tests: passed](assets/smoke.svg)](docs/VALIDATION.md)
 
-Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) models for the ICCE manuscript *Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement*. The models predict a magnitude mask and reconstruct speech with the noisy STFT phase. This package supports offline inference, evaluation of authorized local data, and the original training recipes. It does not ship recordings, face video, private dataset lists, caches, third-party teacher weights, or optimizer states.
+Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) models for *When Does Visual Fusion Help? A Systematic Study of Temporal Modeling and Objective Balancing in Audio-Visual Speech Enhancement*, accepted at ICCE 2027. See [Citation](#citation). The models predict a magnitude mask and reconstruct speech with the noisy STFT phase. This package supports offline inference, evaluation of authorized local data, and the original training recipes. It does not ship recordings, face video, private dataset lists, caches, third-party teacher weights, or optimizer states.
 
 ## Pretrained models
 
@@ -62,6 +62,19 @@ Replace the WAV and lip cache with authorized, aligned inputs. The CLI expects m
 - [`egs/`](egs/), [`tools/`](tools/): AVSE3/TMSV experiment drivers, diagnostics, data and crop tools. Optional research branches need their separately authorized assets/dependencies.
 - [`pretrained/`](pretrained/): model index, per-model inference/training metadata, download links, and checksums.
 - [`docs/VALIDATION.md`](docs/VALIDATION.md): what was actually tested; [`docs/RELEASE.md`](docs/RELEASE.md): publishing checklist.
-- [`CITATION.cff`](CITATION.cff): manuscript citation metadata without a guessed DOI.
+- [`CITATION.cff`](CITATION.cff): machine-readable citation metadata for GitHub’s **Cite this repository** feature.
+
+## Citation
+
+If you use this repository or any of its pretrained models in your research, please cite our paper, accepted at the **2027 IEEE International Conference on Consumer Electronics (ICCE)**. Copy the entry below into your `.bib` file or download [`citation.bib`](citation.bib).
+
+```bibtex
+@inproceedings{misbullah2027visualfusion,
+  author    = {Misbullah, Alim and Chen, Kuan-Yu and Wang, Hsin-Min and Tsao, Yu},
+  title     = {{When Does Visual Fusion Help? A Systematic Study of Temporal Modeling and Objective Balancing in Audio-Visual Speech Enhancement}},
+  booktitle = {2027 IEEE International Conference on Consumer Electronics (ICCE)},
+  year      = {2027}
+}
+```
 
 The project source is [MIT-licensed](LICENSE). This does not specify a license for the model weights or third-party assets; see [third-party notices](THIRD_PARTY_NOTICES.md). The badges report local checks, not a remote CI run.
