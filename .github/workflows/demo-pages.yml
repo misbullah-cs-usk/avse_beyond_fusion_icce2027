@@ -1,0 +1,51 @@
+name: Deploy listening demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'demo/**'
+      - '.github/workflows/demo-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage the listening page and approved audio
+        run: |
+          python3 scripts/verify_release.py --tracked
+          mkdir -p _site/audio
+          cp demo/index.html demo/examples.js _site/
+          git ls-files -z -- 'demo/audio/*.wav' | while IFS= read -r -d '' wav; do
+            dest="_site/${wav#demo/}"
+            install -D -m 0644 -- "$wav" "$dest"
+          done
+          test "$(find _site/audio -type f -name '*.wav' | wc -l)" -eq 80
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy listening demo
+        id: deployment
+        uses: actions/deploy-pages@v5

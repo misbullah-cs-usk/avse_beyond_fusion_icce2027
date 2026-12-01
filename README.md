@@ -7,7 +7,7 @@ Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) 
 
 ## Listening demo
 
-The [listening demo](demo/) contains ten matched examples comparing clean and noisy speech with audio-only and audiovisual CRN and Mamba outputs. For the side-by-side player, open `demo/index.html` in a local checkout. The clips are selected positive examples, not a benchmark.
+[Open the interactive listening demo](https://misbullah-cs-usk.github.io/avse_beyond_fusion_icce2027/) to compare ten matched examples of clean and noisy speech with audio-only and audiovisual CRN and Mamba outputs. The clips are selected positive examples, not a benchmark. To run the demo locally, see [`demo/`](demo/).
 
 ## Pretrained models
 
