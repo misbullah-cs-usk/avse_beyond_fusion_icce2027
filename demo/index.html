@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond Fusion · Listening Demo</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #162a36; background: #f4f7f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { background: #102e39; color: #fff; border-bottom: 5px solid #53c5a8; }
+    .wrap { max-width: 1150px; margin: auto; padding: 1.4rem clamp(1rem, 4vw, 3rem); }
+    header .wrap { padding-block: 3.25rem; }
+    .eyebrow { color: #90e1ca; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { font-size: clamp(2rem, 5vw, 3.6rem); margin: .3rem 0 .7rem; line-height: 1.06; }
+    header p { max-width: 52ch; margin-bottom: 0; color: #d6e6e8; }
+    .notice { border-left: 4px solid #20816a; background: #e9f4f1; border-radius: .35rem; padding: 1rem; line-height: 1.55; }
+    .notice a { color: #14634f; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0; }
+    nav a { display: inline-block; padding: .35rem .7rem; border-radius: 1rem; border: 1px solid #a7c1c6; text-decoration: none; color: #164654; background: #fff; }
+    nav a:hover { background: #e9f4f1; }
+    article { background: #fff; border: 1px solid #cfdde0; border-radius: .8rem; padding: clamp(.8rem, 2vw, 1.3rem); margin: 1rem 0; scroll-margin-top: .8rem; }
+    article h2 { margin: 0; font-size: 1.35rem; }
+    .scene { margin: .3rem 0 1.1rem; color: #49646d; }
+    .group { margin: .7rem 0; }
+    .group h3 { font-size: .95rem; margin: 0 0 .35rem; }
+    .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr)); gap: .6rem; }
+    .track { background: #f4f7f8; border-radius: .5rem; padding: .6rem .7rem; }
+    .visual { background: #e9f4f1; }
+    .track .label { display: block; font-weight: 650; font-size: .9rem; margin-bottom: .3rem; }
+    audio { width: 100%; height: 2.25rem; display: block; }
+    .metrics { font-size: .75rem; color: #36535e; font-variant-numeric: tabular-nums; margin: .45rem 0 0; }
+    footer { color: #36535e; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="eyebrow">ICCE 2027 · Audio-visual speech enhancement</div>
+    <h1>Beyond Fusion: Listening Demo</h1>
+    <p>Compare the same TMSV utterance before and after enhancement with CRN and Mamba, with and without visual input.</p>
+  </div></header>
+  <main class="wrap">
+    <aside class="notice">
+      <strong>Selected examples, not a benchmark.</strong> These ten clips were chosen because both audiovisual variants outscored the corresponding audio-only model on PESQ-WB, STOI, and SI-SDR. This is not a listening-test result or evidence that vision alone caused the gains: the audiovisual variants also use different training objectives. See the <a href="https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/blob/main/docs/REPRODUCIBILITY.md#dataset-and-timebase-provenance">TMSV alignment and provenance caveats</a>.
+    </aside>
+    <nav id="jump" aria-label="Jump to example"></nav>
+    <div id="examples"></div>
+    <noscript>Enable JavaScript to display the comparison players.</noscript>
+    <footer>Higher PESQ-WB, STOI, and SI-SDR (dB) are better. Only audio is presented; no face video is included.</footer>
+  </main>
+  <script src="examples.js"></script>
+  <script>
+    const sections = [
+      ['Reference and input', [['clean', 'Clean reference'], ['noisy', 'Noisy mixture']]],
+      ['CRN', [['crn-audio', 'Audio only'], ['crn-l2', 'Audiovisual L2'], ['crn-l4', 'Audiovisual L4']]],
+      ['Mamba', [['mamba-audio', 'Audio only'], ['mamba-l2', 'Audiovisual L2'], ['mamba-l4', 'Audiovisual L4']]],
+    ];
+    function add(parent, tag, text, className) {
+      const item = document.createElement(tag);
+      if (text) item.textContent = text;
+      if (className) item.className = className;
+      parent.append(item);
+      return item;
+    }
+    const list = document.getElementById('examples');
+    const jump = document.getElementById('jump');
+    if (!window.demoExamples) {
+      add(list, 'p', 'Demo data is missing. Open this page from a complete repository checkout.');
+    }
+    for (const example of window.demoExamples ?? []) {
+      const card = add(list, 'article');
+      card.id = `example-${example.id}`;
+      add(jump, 'a', `Example ${example.id}`).href = `#${card.id}`;
+      add(card, 'h2', `Example ${example.id}`);
+      add(card, 'p', `${example.noise} · ${example.snr} dB mixture · ${example.duration.toFixed(2)} s`, 'scene');
+      for (const [heading, conditions] of sections) {
+        const group = add(card, 'section', '', 'group');
+        add(group, 'h3', heading);
+        const tracks = add(group, 'div', '', 'tracks');
+        for (const [key, title] of conditions) {
+          const track = add(tracks, 'div', '', /-l[24]$/.test(key) ? 'track visual' : 'track');
+          add(track, 'span', title, 'label');
+          const player = add(track, 'audio');
+          player.controls = true;
+          player.preload = 'none';
+          player.src = `audio/${example.id}/${key}.wav`;
+          player.setAttribute('aria-label', `Example ${example.id}, ${heading}: ${title}`);
+          if (example.scores[key]) {
+            const [pesq, stoi, sisdr] = example.scores[key];
+            add(track, 'p', `PESQ ${pesq.toFixed(3)} · STOI ${stoi.toFixed(3)} · SI-SDR ${sisdr.toFixed(2)} dB`, 'metrics');
+          }
+        }
+      }
+    }
+    let activePlayer;
+    list.addEventListener('play', event => {
+      if (activePlayer && activePlayer !== event.target) activePlayer.pause();
+      activePlayer = event.target;
+    }, true);
+  </script>
+</body>
+</html>

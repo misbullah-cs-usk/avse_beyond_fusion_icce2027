@@ -9,7 +9,7 @@ __pycache__/
 .env.*
 *.pem
 
-# Datasets, caches, outputs (distribute no recordings or private manifests)
+# Datasets, caches, and outputs. Only the reviewed demo WAVs are explicitly tracked.
 /metadata/
 /data/
 /egs/*/data/

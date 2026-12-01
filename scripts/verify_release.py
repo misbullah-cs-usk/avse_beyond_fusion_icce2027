@@ -6,8 +6,12 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import wave
 
 ROOT = Path(__file__).resolve().parents[1]
+DEMO_TRACKS = ('clean', 'noisy', 'crn-audio', 'crn-l2', 'crn-l4',
+               'mamba-audio', 'mamba-l2', 'mamba-l4')
+DEMO_WAVS = {f'demo/audio/{i:02d}/{track}.wav' for i in range(1, 11) for track in DEMO_TRACKS}
 
 
 def verify(weights, tracked):
@@ -35,11 +39,23 @@ def verify(weights, tracked):
         if not files:
             raise ValueError('No indexed files to verify')
         forbidden = {'.pt', '.pth', '.onnx', '.h5', '.safetensors', '.mp4', '.wav', '.flac', '.npy', '.csv', '.pem'}
+        demo_files = {name for name in names if name.startswith('demo/audio/')}
+        if demo_files and demo_files != DEMO_WAVS:
+            raise ValueError('Expected only the complete set of 80 approved demo WAV paths')
+        demo_lengths = {}
         for path in files:
             rel = path.relative_to(ROOT)
-            if path.is_symlink() or path.suffix.lower() in forbidden or path.name.startswith('.env') or path.stat().st_size >= 50 * 2**20:
+            demo_wav = rel.as_posix() in DEMO_WAVS
+            if path.is_symlink() or (path.suffix.lower() in forbidden and not demo_wav) or path.name.startswith('.env') or path.stat().st_size >= 50 * 2**20:
                 raise ValueError(f'Unexpected tracked binary/media/credential candidate: {rel}')
-            if path.suffix in ('.py', '.sh', '.json', '.md', '.yml', '.yaml'):
+            if demo_wav:
+                with wave.open(str(path), 'rb') as audio:
+                    frames = audio.getnframes()
+                    if (audio.getframerate(), audio.getnchannels(), audio.getsampwidth()) != (16000, 1, 2) or not 0 < frames <= 16000 * 30:
+                        raise ValueError(f'Invalid demo WAV format or duration: {rel}')
+                    if demo_lengths.setdefault(path.parent, frames) != frames:
+                        raise ValueError(f'Mismatched demo WAV duration: {rel}')
+            if path.suffix in ('.py', '.sh', '.json', '.md', '.yml', '.yaml', '.html', '.js'):
                 text = path.read_text()
                 if re.search(r'/home/[a-z][a-z0-9._-]+/|-----BEGIN (?:OPENSSH|RSA|EC) PRIVATE KEY|\bgh[pousr]_[A-Za-z0-9]{30,}|\bhf_[A-Za-z0-9]{28,}', text):
                     raise ValueError(f'Private path or possible credential in {rel}')
