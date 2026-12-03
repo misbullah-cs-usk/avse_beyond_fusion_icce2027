@@ -1,9 +1,9 @@
-# Beyond Fusion: Audio-Visual Speech Enhancement
+# Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement
 
 [![Checkpoints: 6 verified](assets/checkpoints.svg)](pretrained/README.md)
 [![Local smoke tests: passed](assets/smoke.svg)](docs/VALIDATION.md)
 
-Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) models for *Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement*, accepted at ICCE 2027. See [Citation](#citation). The models predict a magnitude mask and reconstruct speech with the noisy STFT phase. This package supports offline inference, evaluation of authorized local data, and the original training recipes. Apart from the approved listening-demo clips, it does not ship recordings, face video, private dataset lists, caches, third-party teacher weights, or optimizer states.
+Research code and pretrained CRN / Mamba audio-visual speech enhancement (AVSE) models for our paper accepted at ICCE 2027. See [Citation](#citation). The models predict a magnitude mask and reconstruct speech with the noisy STFT phase. This package supports offline inference, evaluation of authorized local data, and the original training recipes. Apart from the approved listening-demo clips, it does not ship recordings, face video, private dataset lists, caches, third-party teacher weights, or optimizer states.
 
 ## Listening demo
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beyond Fusion · Listening Demo</title>
+  <title>Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; color: #162a36; background: #f4f7f8; }
     * { box-sizing: border-box; }
@@ -12,8 +12,7 @@
     .wrap { max-width: 1150px; margin: auto; padding: 1.4rem clamp(1rem, 4vw, 3rem); }
     header .wrap { padding-block: 3.25rem; }
     .eyebrow { color: #90e1ca; font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { font-size: clamp(2rem, 5vw, 3.6rem); margin: .3rem 0 .7rem; line-height: 1.06; }
-    header p { max-width: 52ch; margin-bottom: 0; color: #d6e6e8; }
+    h1 { max-width: 32ch; font-size: clamp(1.8rem, 4vw, 3.2rem); margin: .3rem 0 .7rem; line-height: 1.12; text-wrap: balance; }
     .notice { border-left: 4px solid #20816a; background: #e9f4f1; border-radius: .35rem; padding: 1rem; line-height: 1.55; }
     .notice a { color: #14634f; }
     nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0; }
@@ -35,13 +34,12 @@
 </head>
 <body>
   <header><div class="wrap">
-    <div class="eyebrow">ICCE 2027 · Audio-visual speech enhancement</div>
-    <h1>Beyond Fusion: Listening Demo</h1>
-    <p>Compare the same TMSV utterance before and after enhancement with CRN and Mamba, with and without visual input.</p>
+    <div class="eyebrow">ICCE 2027 · Listening demo</div>
+    <h1>Beyond Fusion: Exploring Perceptual Supervision and Objective Weighting in Audio-Visual Speech Enhancement</h1>
   </div></header>
   <main class="wrap">
     <aside class="notice">
-      <strong>Selected examples, not a benchmark.</strong> These ten clips were chosen because both audiovisual variants outscored the corresponding audio-only model on PESQ-WB, STOI, and SI-SDR. This is not a listening-test result or evidence that vision alone caused the gains: the audiovisual variants also use different training objectives. See the <a href="https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/blob/main/docs/REPRODUCIBILITY.md#dataset-and-timebase-provenance">TMSV alignment and provenance caveats</a>.
+      <strong>Compare eight versions of each utterance.</strong> Start with the clean reference and noisy input, then listen to the audio-only, audiovisual L2, and audiovisual L4 outputs for CRN and Mamba. These ten TMSV examples illustrate the system outputs; for selection and provenance details, see the <a href="https://github.com/misbullah-cs-usk/avse_beyond_fusion_icce2027/tree/main/demo#how-clips-were-selected">demo methodology</a>.
     </aside>
     <nav id="jump" aria-label="Jump to example"></nav>
     <div id="examples"></div>
